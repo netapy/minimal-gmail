@@ -5,6 +5,7 @@ const DEFAULTS = {
   hoverActions: true,
   sections: true,
   todayTag: true,
+  darkMode: true,
   sidebarLabels: false,
 };
 

@@ -17,6 +17,7 @@
     hoverActions: true,
     sections: true,
     todayTag: true,
+    darkMode: true,
     sidebarLabels: false, // hide the sidebar's user-label color dots by default
   };
 
@@ -49,14 +50,17 @@
   // Load saved settings, then keep them in sync live (so the options page applies
   // without reloading Gmail).
   const store = (typeof chrome !== "undefined" && chrome.storage && chrome.storage.sync) || null;
+  apply(DEFAULTS);
   if (store) {
     store.get(DEFAULTS, apply);
     chrome.storage.onChanged.addListener((_changes, area) => { if (area === "sync") store.get(DEFAULTS, apply); });
   }
   function apply(s) {
-    settings = s;
-    keymap = buildKeymap(s);
-    document.documentElement.classList.toggle("mg-labels", !!s.sidebarLabels);
+    settings = { ...DEFAULTS, ...s, keys: { ...DEFAULTS.keys, ...((s && s.keys) || {}) } };
+    keymap = buildKeymap(settings);
+    document.documentElement.classList.toggle("fg-dark", settings.darkMode !== false);
+    document.documentElement.classList.toggle("fg-light", settings.darkMode === false);
+    document.documentElement.classList.toggle("mg-labels", !!settings.sidebarLabels);
     schedule();
   }
 
