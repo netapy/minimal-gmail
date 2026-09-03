@@ -20,7 +20,7 @@ function render() {
   document.querySelectorAll("[data-tog]").forEach((c) => { c.checked = !!settings[c.dataset.tog]; });
 }
 
-function show(k) { return k === " " ? "Espace" : k || "—"; }
+function show(k) { return k === " " ? "Space" : k || "—"; }
 
 function save() {
   if (store) store.set(settings);

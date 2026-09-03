@@ -1,11 +1,10 @@
 # Focused Mail
 
 A small **Manifest V3** Chrome extension that makes the Gmail™ inbox **list** calmer
-and more minimal — Notion-style label pills, time-section headers, and keyboard
+and more minimal — soft label pills, time-section headers, and keyboard
 "hover-to-act" shortcuts — plus a tiny settings page to configure it.
 
-It is inspired by the calm, text-first feel of Notion Mail, but stays a local
-Gmail overlay: no new mail client, no migration, no server.
+It stays a local Gmail overlay: no new mail client, no migration, no server.
 
 It only restyles and adds shortcuts to the **message list**. The sidebar, reading
 pane, search, and compose are left alone. No build step, no dependencies, no network
@@ -50,6 +49,11 @@ settle on a row — if nothing happens, the row hadn't finished hovering; re-pre
 
 ## Install
 
+From the Chrome Web Store (once published): search for **Focused Mail**, or use the
+listing link in the repository description.
+
+To run it from source:
+
 1. Open `chrome://extensions` and enable **Developer mode**.
 2. Click **Load unpacked** and select this folder.
 3. Open or refresh Gmail.
@@ -67,6 +71,16 @@ re-read them from disk.
   `chrome.storage.sync` on your own Google account.
 - See [PRIVACY.md](PRIVACY.md) for the Chrome Web Store privacy statement.
 
+## Releasing
+
+```sh
+./scripts/package.sh              # build the Web Store zip from the manifest version
+./scripts/render-screenshots.sh   # re-render the 1280x800 store screenshots
+```
+
+[STORE_LISTING.md](STORE_LISTING.md) holds the listing copy, the permission and
+privacy answers, and the submission checklist.
+
 ## How it works
 
 The design is **CSS-first**: almost everything is styling that targets Gmail's own
@@ -79,9 +93,9 @@ the list free of flicker.
 
 Gmail ships obfuscated, localized class names (`.zA`, `.bog`, `.at`, the hover-toolbar
 labels like `Archiver` / `Supprimer`, etc.). This extension was built and verified
-against a **French** Gmail; a Gmail redesign or a different UI language may rename
-those hooks and need a small nudge. It's an unpacked developer extension, not a
-Web Store listing.
+against **French** and **English** Gmail; a Gmail redesign or a third UI language may
+rename those hooks and need a small nudge — the label prefixes live in `ACTION_DEFS`
+at the top of `content.js`.
 
 ## License
 
@@ -90,6 +104,3 @@ Web Store listing.
 Gmail is a trademark of Google LLC. Use of this trademark is subject to Google
 Permissions. Focused Mail is not affiliated with, endorsed by, or sponsored by
 Google.
-
-Notion Mail is a product of Notion Labs, Inc. Focused Mail is not affiliated with,
-endorsed by, or sponsored by Notion.
