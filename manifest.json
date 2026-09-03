@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Focused Mail",
   "version": "1.0.0",
-  "description": "A calmer, minimalist inbox list for Gmail™, with hover-to-act shortcuts and a small settings page.",
+  "description": "A calmer, dark-by-default inbox list for Gmail™, with hover-to-act shortcuts and a small settings page.",
   "homepage_url": "https://github.com/netapy/focused-gmail",
   "icons": {
     "16": "icons/icon16.png",

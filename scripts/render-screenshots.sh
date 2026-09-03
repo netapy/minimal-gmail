@@ -4,11 +4,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
-shot() {
+shot() { # <source html> <out path> <width> <height>
   "$CHROME" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
-    --window-size=1280,800 --virtual-time-budget=3000 \
-    --screenshot="store-assets/screenshots/$2" "file://$PWD/store-assets/source/$1" 2>/dev/null
-  echo "rendered store-assets/screenshots/$2"
+    --window-size="$3,$4" --virtual-time-budget=3000 \
+    --screenshot="$2" "file://$PWD/store-assets/source/$1" 2>/dev/null
+  echo "rendered $2"
 }
-shot fake-inbox.html focused-inbox-1280x800.png
-shot settings.html    settings-1280x800.png
+shot fake-inbox.html store-assets/screenshots/focused-inbox-1280x800.png 1280 800
+shot settings.html   store-assets/screenshots/settings-1280x800.png     1280 800
+shot promo.html      store-assets/promo/small-promo-440x280.png         440  280

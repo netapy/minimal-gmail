@@ -1,7 +1,7 @@
 # Focused Mail
 
 A small **Manifest V3** Chrome extension that makes the Gmail™ inbox **list** calmer
-and more minimal — soft label pills, time-section headers, and keyboard
+and more minimal — a dark theme, soft label pills, time-section headers, and keyboard
 "hover-to-act" shortcuts — plus a tiny settings page to configure it.
 
 It stays a local Gmail overlay: no new mail client, no migration, no server.
@@ -27,6 +27,8 @@ access.
 - **Chrome cleanup (CSS).** Optionally hides the Gmail wordmark and, when the sidebar
   is *collapsed*, the user-labels section — expand the sidebar and the labels come
   back. Uses a CSS container query on the nav width, so it's reactive with no JS.
+- **Dark theme (CSS).** A calm dark palette for the list surfaces, on by default and
+  toggleable in the settings popup; the light theme is one checkbox away.
 - **Settings popup.** Click the toolbar icon to remap shortcuts and toggle behaviors.
   Stored in `chrome.storage.sync` and applied live (no Gmail reload).
 

@@ -8,14 +8,14 @@ Focused Mail
 
 ## Summary (132 char max)
 
-A calmer inbox list for Gmail™, with minimalist styling and hover-to-act shortcuts.
+A calmer, dark-by-default inbox list for Gmail™, with hover-to-act shortcuts.
 
 ## Description
 
 Focused Mail makes the Gmail™ inbox list quieter and easier to scan. It restyles the
-message list in place with cleaner spacing, softer label pills, date sections, and a
-small unread accent — a calm, text-first inbox without leaving Gmail. No new mail
-client, no migration, no server.
+message list in place with cleaner spacing, softer label pills, date sections, a small
+unread accent, and a dark theme — a calm, text-first inbox without leaving Gmail. No
+new mail client, no migration, no server.
 
 Hover a row and press a shortcut to archive, delete, mark read or unread, star,
 snooze, or select that message. The extension clicks Gmail's own visible controls, so
@@ -29,6 +29,8 @@ WHAT IT CHANGES
   message.
 • Hover-to-act shortcuts: e archive, Backspace delete, u read/unread, s star,
   b snooze, x select. All remappable.
+• Dark mode: a calm dark theme for the inbox list, on by default and switchable
+  from the settings popup.
 • Settings popup: remap every key and toggle each behavior. Applied live.
 
 WHAT IT DOES NOT DO
@@ -103,8 +105,9 @@ https://github.com/netapy/focused-gmail
 | Screenshot 2 | `store-assets/screenshots/settings-1280x800.png` | 1280×800 |
 | Small promo tile | `store-assets/promo/small-promo-440x280.png` | 440×280 |
 
-Screenshots are rendered from the synthetic mockups in `store-assets/source/` by
-`./scripts/render-screenshots.sh`. They contain no real Gmail account or email
+Screenshots and the promo tile are rendered from the synthetic mockups in
+`store-assets/source/` by `./scripts/render-screenshots.sh`, in the extension's
+default dark theme. They contain no real Gmail account or email
 content. `focused-inbox-real-1280x800.png` is an optional third screenshot taken in a
 live Gmail window with synthetic messages; its right edge is cropped mid-column, so
 re-capture it before uploading or leave it out.
